@@ -174,31 +174,28 @@ gtag('config', 'G-LJ6R61WJTE');
 
   /* ---------- SECTIONS ---------- */
   .section{padding:84px 0;position:relative;}
-  .section-tight{padding:40px 0 8px;}
+  .section-tight{padding:40px 0 32px;}
   .section-dark{background:var(--navy);}
   .section-head{max-width:640px;margin-bottom:44px;}
   .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head.center .section-marker{margin-left:auto;margin-right:auto;}
   .section-head h2{font-size:clamp(2rem,3.6vw,3rem);margin-top:14px;color:var(--ice);}
   .section-head p{color:var(--ice-dim);margin-top:18px;font-size:1.05rem;font-weight:300;}
 
-  /* ---------- TECH CARDS ---------- */
-  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .tech-card{
-    background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
-    border:1px solid rgba(201,169,97,.18);
-    border-radius:6px;
-    padding:34px 26px;
-    transition:transform .35s ease, border-color .35s ease, background .35s ease;
-  }
-  .tech-card:hover{transform:translateY(-8px);border-color:var(--gold);background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));}
+  /* ---------- STRATEGY (photo-led list) ---------- */
+  .strategy-photo{position:relative;overflow:hidden;}
+  .strategy-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;}
+  .strategy-photo .wrap{position:relative;z-index:2;}
+  .strategy-list{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 48px;margin-top:50px;}
+  .strategy-item{display:flex;gap:18px;align-items:flex-start;}
   .tech-icon{
     width:46px;height:46px;border-radius:50%;
     border:1px solid var(--glow);
     display:flex;align-items:center;justify-content:center;
-    margin-bottom:22px;color:var(--glow);
+    flex:none;color:var(--glow);
   }
-  .tech-card h3{font-size:1.2rem;color:var(--ice);margin-bottom:10px;font-weight:600;font-family:var(--sans);}
-  .tech-card p{font-size:.92rem;color:var(--ice-dim);font-weight:300;}
+  .strategy-item h3{font-size:1.15rem;color:var(--ice);margin-bottom:8px;font-weight:600;font-family:var(--sans);}
+  .strategy-item p{font-size:.92rem;color:var(--ice-dim);font-weight:300;line-height:1.6;}
 
   /* ---------- PROCESS (parallax strips) ---------- */
   .process-strip{
@@ -211,16 +208,14 @@ gtag('config', 'G-LJ6R61WJTE');
     background-size:cover;background-position:center;
     will-change:transform;
   }
-  .process-inner{position:relative;z-index:2;max-width:520px;padding:0 40px;}
-  .process-strip-first{align-items:flex-start;}
-  .process-strip-first .process-inner{padding-top:44px;}
+  .process-inner{position:relative;z-index:2;max-width:520px;padding:24px 40px;}
   .process-num{font-family:var(--serif);font-size:1rem;color:var(--gold);letter-spacing:.3em;}
   .process-strip h3{font-size:clamp(1.8rem,3.2vw,2.6rem);color:var(--ice);margin:14px 0 16px;}
   .process-strip p{color:var(--ice-dim);font-weight:300;font-size:1rem;}
 
 
   /* ---------- RECENT RESULTS (property tiles) ---------- */
-  .section-marker{width:40px;height:2px;background:var(--gold);margin-bottom:14px;}
+  .section-marker{width:40px;height:2px;background:var(--gold);margin:10px 0 14px;}
   .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
   .result-card{
     position:relative;border-radius:6px;overflow:hidden;
@@ -351,7 +346,9 @@ gtag('config', 'G-LJ6R61WJTE');
     display:none;
     background:var(--navy-2);border-top:1px solid rgba(201,169,97,.3);
     padding:12px 16px;gap:10px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
   }
+  .mobile-cta.show{opacity:1;pointer-events:auto;}
   .mobile-cta a{
     flex:1;text-align:center;padding:13px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;font-weight:600;
   }
@@ -363,7 +360,7 @@ gtag('config', 'G-LJ6R61WJTE');
     .hero-content{grid-template-columns:1fr;}
     .hero-sign-wrap{justify-content:flex-start;margin-top:20px;}
     .hero-sign{height:210px;}
-    .tech-grid{grid-template-columns:repeat(2,1fr);}
+    .strategy-list{grid-template-columns:repeat(2,1fr);}
     .about{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;}
     .foot-grid{grid-template-columns:1fr;}
@@ -379,10 +376,11 @@ gtag('config', 'G-LJ6R61WJTE');
     .nav-cta{display:none;}
     .nav-brand .name{font-size:1.02rem;}
     .wrap{padding:0 22px;}
-    .tech-grid{grid-template-columns:1fr;}
+    .strategy-list{grid-template-columns:1fr;gap:26px;}
     .results-grid{grid-template-columns:1fr;}
     .process-strip{min-height:54vh;}
-    .process-inner{padding:0 26px;}
+    .process-inner{padding:20px 26px;}
+    .hero-sign-wrap{display:none;}
   }
 </style>
 </head>
@@ -414,66 +412,12 @@ gtag('config', 'G-LJ6R61WJTE');
   <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
 </section>
 
-<!-- ================= SELLER STRATEGY (what we do) ================= -->
-<section class="section section-dark" id="strategy">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">A Strategy Built Around Your Equity</div>
-      <h2>Selling your home is a financial decision, not just a transaction.</h2>
-      <p>Selling a home today requires more than a for-sale sign, smartphone photos, a lockbox, and posting on the MLS. Those tools may put a property on the market, but they do not necessarily position it to compete, generate demand, or protect your equity. Here's how we do things differently.</p>
-    </div>
-    <div class="tech-grid">
-      <div class="tech-card reveal reveal-delay-1">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="12"/><line x1="10" y1="20" x2="10" y2="7"/><line x1="16" y1="20" x2="16" y2="10"/><line x1="20" y1="20" x2="20" y2="4"/></svg>
-        </div>
-        <h3>Data-driven pricing</h3>
-        <p>Market data and comparable sales help position your home to attract buyers while protecting your equity.</p>
-      </div>
-      <div class="tech-card reveal reveal-delay-2">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>
-        </div>
-        <h3>Standout presentation</h3>
-        <p>Professional preparation, photography, drone imagery, and immersive media help your home make a strong first impression.</p>
-      </div>
-      <div class="tech-card reveal reveal-delay-3">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M8.5 15.5a5 5 0 0 1 0-7"/><path d="M15.5 15.5a5 5 0 0 0 0-7"/><path d="M5.5 18.5a9 9 0 0 1 0-13"/><path d="M18.5 18.5a9 9 0 0 0 0-13"/></svg>
-        </div>
-        <h3>Targeted buyer reach</h3>
-        <p>Strategic campaigns and industry relationships connect your property with qualified buyers in Hawaii and beyond.</p>
-      </div>
-      <div class="tech-card reveal reveal-delay-1">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a7.5 7.5 0 0 1-11.6 6.3L4 20l1.8-4.9A7.5 7.5 0 1 1 21 12z"/><circle cx="8.7" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="15.7" cy="11" r=".9" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <h3>Proactive communication</h3>
-        <p>You'll receive timely updates on pricing, marketing, showings, and offers, so you always know what's next.</p>
-      </div>
-      <div class="tech-card reveal reveal-delay-2">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5 7l-3 6a4 4 0 0 0 8 0z"/><path d="M19 7l-3 6a4 4 0 0 0 8 0z"/><path d="M5 7h14"/></svg>
-        </div>
-        <h3>Strategic negotiation</h3>
-        <p>Every offer is evaluated on price, terms, and risk to help you secure the strongest outcome.</p>
-      </div>
-      <div class="tech-card reveal reveal-delay-3">
-        <div class="tech-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.9 4.9L4 17l3 3 5.6-5.6a3.5 3.5 0 0 0 4.9-4.9l-2 2-2.4-.4-.4-2.4z"/></svg>
-        </div>
-        <h3>Hands-on support</h3>
-        <p>From vendors and property access to preparation and closing, I coordinate the details that keep your sale moving.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= SELLER EXPERIENCE HEADER ================= -->
 <section class="section-dark section-tight">
   <div class="wrap">
     <div class="section-head center reveal">
       <div class="eyebrow">The Seller Experience</div>
+      <div class="section-marker" aria-hidden="true"></div>
       <h2>Five stages, thoughtfully guided.</h2>
     </div>
   </div>
@@ -481,7 +425,7 @@ gtag('config', 'G-LJ6R61WJTE');
 
 <!-- ================= PROCESS PARALLAX STRIPS (5 stages) ================= -->
 <section class="process-strip process-strip-first">
-  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('https://waikoloa-connect-plan.lovable.app/__l5e/assets-v1/30fe40de-650a-4c37-8069-439b8e9ce365/waikoloa-village-aerial.jpg')"></div>
+  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(180deg, rgba(8,13,32,.85) 0%, rgba(8,13,32,0) 22%), linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('assets/process/process-clarity.jpg')"></div>
   <div class="process-inner reveal">
     <div class="process-num">01 &middot; CLARITY</div>
     <h3>Know where you stand.</h3>
@@ -490,7 +434,7 @@ gtag('config', 'G-LJ6R61WJTE');
 </section>
 
 <section class="process-strip">
-  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('https://waikoloa-connect-plan.lovable.app/__l5e/assets-v1/e6eb9e35-1b31-4695-a5f1-62cca04a6a81/prepared-home.jpg')"></div>
+  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('assets/process/process-direction.jpg')"></div>
   <div class="process-inner reveal">
     <div class="process-num">02 &middot; DIRECTION</div>
     <h3>Move forward with a clear plan.</h3>
@@ -499,7 +443,7 @@ gtag('config', 'G-LJ6R61WJTE');
 </section>
 
 <section class="process-strip">
-  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('https://waikoloa-connect-plan.lovable.app/__l5e/assets-v1/48b5f78f-605c-4793-9e91-594bcf8c9f81/listing-1.jpg')"></div>
+  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('assets/process/process-momentum.jpg')"></div>
   <div class="process-inner reveal">
     <div class="process-num">03 &middot; MOMENTUM</div>
     <h3>Launch with confidence.</h3>
@@ -508,7 +452,7 @@ gtag('config', 'G-LJ6R61WJTE');
 </section>
 
 <section class="process-strip">
-  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('https://waikoloa-connect-plan.lovable.app/__l5e/assets-v1/03c8c4d1-2c66-4cba-9c55-a5c64268e07f/waikoloa-lanai.jpg')"></div>
+  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('assets/process/process-advocacy.jpg')"></div>
   <div class="process-inner reveal">
     <div class="process-num">04 &middot; ADVOCACY</div>
     <h3>Make every decision with confidence.</h3>
@@ -517,7 +461,7 @@ gtag('config', 'G-LJ6R61WJTE');
 </section>
 
 <section class="process-strip">
-  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('https://waikoloa-connect-plan.lovable.app/__l5e/assets-v1/b462f4cb-f5e6-4b71-93e7-111e34045479/waikoloa-fairway.jpg')"></div>
+  <div class="process-bg" data-speed="0.3" style="background-image:linear-gradient(0deg, rgba(8,13,32,.9) 0%, rgba(8,13,32,0) 22%), linear-gradient(90deg, rgba(8,13,32,.92) 0%, rgba(8,13,32,.55) 55%, rgba(8,13,32,.25) 100%), url('assets/process/process-transition.jpg')"></div>
   <div class="process-inner reveal">
     <div class="process-num">05 &middot; TRANSITION</div>
     <h3>Close with confidence and move forward.</h3>
@@ -525,28 +469,70 @@ gtag('config', 'G-LJ6R61WJTE');
   </div>
 </section>
 
-<!-- ================= TESTIMONIALS (moved above case study) ================= -->
-<section class="section section-dark">
+<!-- ================= SELLER STRATEGY (what we do) ================= -->
+<section class="section strategy-photo" id="strategy">
+  <div class="strategy-bg" style="background-image:linear-gradient(180deg, rgba(8,13,32,.96) 0%, rgba(8,13,32,.9) 25%, rgba(8,13,32,.93) 60%, rgba(8,13,32,.97) 100%), url('assets/case-study-lanai.jpg')"></div>
   <div class="wrap">
-    <div class="section-head center reveal">
-      <div class="eyebrow">In Their Words</div>
-      <h2 style="white-space:nowrap;font-size:clamp(1.35rem,4.3vw,3rem);">A level of service clients remember</h2>
+    <div class="section-head reveal">
+      <div class="eyebrow">A Strategy Built Around Your Equity</div>
+      <div class="section-marker" aria-hidden="true"></div>
+      <h2>Selling your home is a financial decision, not just a transaction.</h2>
+      <p>Selling a home today requires more than a for-sale sign, smartphone photos, a lockbox, and posting on the MLS. Those tools may put a property on the market, but they do not necessarily position it to compete, generate demand, or protect your equity. Here's how we do things differently.</p>
     </div>
-    <div class="testi-grid">
-      <div class="testi-card reveal reveal-delay-1">
-        <span class="eyebrow">Attention to Detail</span>
-        <p>"Every detail was handled with care and professionalism. He went above and beyond, and the entire experience felt effortless on our end."</p>
-        <div class="who">Jim &amp; Carol T.</div>
+    <div class="strategy-list">
+      <div class="strategy-item reveal reveal-delay-1">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="12"/><line x1="10" y1="20" x2="10" y2="7"/><line x1="16" y1="20" x2="16" y2="10"/><line x1="20" y1="20" x2="20" y2="4"/></svg>
+        </div>
+        <div>
+          <h3>Data-driven pricing</h3>
+          <p>Market data and comparable sales help position your home to attract buyers while protecting your equity.</p>
+        </div>
       </div>
-      <div class="testi-card reveal reveal-delay-2">
-        <span class="eyebrow">Trusted Guidance</span>
-        <p>"Responsive, knowledgeable, and never pushy. Dan felt more like a trusted advisor than an agent, exactly what we needed."</p>
-        <div class="who">Charles &amp; Kim E.</div>
+      <div class="strategy-item reveal reveal-delay-2">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        </div>
+        <div>
+          <h3>Standout presentation</h3>
+          <p>Professional preparation, photography, drone imagery, and immersive media help your home make a strong first impression.</p>
+        </div>
       </div>
-      <div class="testi-card reveal reveal-delay-3">
-        <span class="eyebrow">Communication</span>
-        <p>"Dan's communication was exceptional from the very first call through closing. He anticipated every question and kept us informed at every step."</p>
-        <div class="who">Bob &amp; Jane R.</div>
+      <div class="strategy-item reveal reveal-delay-3">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M8.5 15.5a5 5 0 0 1 0-7"/><path d="M15.5 15.5a5 5 0 0 0 0-7"/><path d="M5.5 18.5a9 9 0 0 1 0-13"/><path d="M18.5 18.5a9 9 0 0 0 0-13"/></svg>
+        </div>
+        <div>
+          <h3>Targeted buyer reach</h3>
+          <p>Strategic campaigns and industry relationships connect your property with qualified buyers in Hawaii and beyond.</p>
+        </div>
+      </div>
+      <div class="strategy-item reveal reveal-delay-1">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a7.5 7.5 0 0 1-11.6 6.3L4 20l1.8-4.9A7.5 7.5 0 1 1 21 12z"/><circle cx="8.7" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="15.7" cy="11" r=".9" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div>
+          <h3>Proactive communication</h3>
+          <p>You'll receive timely updates on pricing, marketing, showings, and offers, so you always know what's next.</p>
+        </div>
+      </div>
+      <div class="strategy-item reveal reveal-delay-2">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5 7l-3 6a4 4 0 0 0 8 0z"/><path d="M19 7l-3 6a4 4 0 0 0 8 0z"/><path d="M5 7h14"/></svg>
+        </div>
+        <div>
+          <h3>Strategic negotiation</h3>
+          <p>Every offer is evaluated on price, terms, and risk to help you secure the strongest outcome.</p>
+        </div>
+      </div>
+      <div class="strategy-item reveal reveal-delay-3">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.9 4.9L4 17l3 3 5.6-5.6a3.5 3.5 0 0 0 4.9-4.9l-2 2-2.4-.4-.4-2.4z"/></svg>
+        </div>
+        <div>
+          <h3>Hands-on support</h3>
+          <p>From vendors and property access to preparation and closing, I coordinate the details that keep your sale moving.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -556,8 +542,8 @@ gtag('config', 'G-LJ6R61WJTE');
 <section class="section section-dark">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:28px;">
-      <div class="section-marker" aria-hidden="true"></div>
       <div class="eyebrow">Recent Results</div>
+      <div class="section-marker" aria-hidden="true"></div>
       <h2>Experience across different homes, price points, and seller situations.</h2>
       <p>Every property calls for a tailored strategy. These results reflect experience across luxury homes, condominiums, distinctive residences, fast-moving listings, distressed properties and private off-market sales.</p>
     </div>
@@ -657,11 +643,40 @@ gtag('config', 'G-LJ6R61WJTE');
   </div>
 </section>
 
+<!-- ================= TESTIMONIALS (moved above case study) ================= -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">In Their Words</div>
+      <div class="section-marker" aria-hidden="true"></div>
+      <h2 style="white-space:nowrap;font-size:clamp(1.35rem,4.3vw,3rem);">A level of service clients remember</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="eyebrow">Attention to Detail</span>
+        <p>"Every detail was handled with care and professionalism. He went above and beyond, and the entire experience felt effortless on our end."</p>
+        <div class="who">Jim &amp; Carol T.</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="eyebrow">Trusted Guidance</span>
+        <p>"Responsive, knowledgeable, and never pushy. Dan felt more like a trusted advisor than an agent, exactly what we needed."</p>
+        <div class="who">Charles &amp; Kim E.</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <span class="eyebrow">Communication</span>
+        <p>"Dan's communication was exceptional from the very first call through closing. He anticipated every question and kept us informed at every step."</p>
+        <div class="who">Bob &amp; Jane R.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ABOUT HEADER ================= -->
 <section class="section-dark section-tight">
   <div class="wrap">
     <div class="section-head center reveal">
       <div class="eyebrow">About</div>
+      <div class="section-marker" aria-hidden="true"></div>
       <h2>Meet Dan Richards Jr.</h2>
     </div>
   </div>
@@ -689,7 +704,7 @@ gtag('config', 'G-LJ6R61WJTE');
         <span class="proof-pill">Trustworthy</span>
       </div>
       <div class="about-stats">
-        <div><div class="n">10+</div><div class="l">Years in HI Real Estate Marketing</div></div>
+        <div><div class="n" style="color:var(--gold);font-weight:600;">10+</div><div class="l">Years in HI Real Estate Marketing</div></div>
         <div><div class="n">Resident</div><div class="l">Living in Waikoloa</div></div>
         <div><div class="n">RB-24549</div><div class="l">Hawaii Real Estate Broker</div></div>
       </div>
@@ -702,6 +717,7 @@ gtag('config', 'G-LJ6R61WJTE');
   <div class="wrap">
     <div class="section-head center reveal">
       <div class="eyebrow">Waikoloa Seller Questions</div>
+      <div class="section-marker" aria-hidden="true"></div>
       <h2>Questions homeowners often ask before selling.</h2>
     </div>
     <div class="faq-list">
@@ -856,6 +872,8 @@ gtag('config', 'G-LJ6R61WJTE');
   });
 
   const heroBg = document.getElementById('heroBg');
+  const heroSection = document.querySelector('.hero');
+  const mobileCta = document.querySelector('.mobile-cta');
   const processLayers = document.querySelectorAll('.process-bg');
   function onScroll(){
     const y = window.scrollY;
@@ -866,6 +884,10 @@ gtag('config', 'G-LJ6R61WJTE');
       const offset = rect.top * speed;
       el.style.transform = `translateY(${offset}px)`;
     });
+    if(mobileCta && heroSection){
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      mobileCta.classList.toggle('show', heroBottom < 0);
+    }
     requestTick = false;
   }
   let requestTick = false;
